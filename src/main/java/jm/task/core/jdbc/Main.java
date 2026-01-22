@@ -7,6 +7,8 @@ public class Main {
     public static void main(String[] args) {
         // реализуйте алгоритм здесь
         UserService userService = new UserServiceImpl();
+        userService.createUsersTable();
+        userService.createUsersTable();
         userService.saveUser("Andrei", "Balashov", (byte) 26);
         userService.saveUser("Viktor", "Stepanov", (byte) 22);
         userService.saveUser("Sergei", "Chelishev", (byte) 43);
