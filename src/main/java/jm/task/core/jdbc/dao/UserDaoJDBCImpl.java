@@ -35,7 +35,11 @@ public class UserDaoJDBCImpl implements UserDao {
         ) {
             statement.execute(CREATE_USERS_TABLE);
         } catch (SQLException e) {
-            logger.error("create users table error: SQLState={}, message={}", e.getSQLState(), e.getMessage(), e);
+            logger.error(
+                "create users table error: SQLState={}, message={}",
+                e.getSQLState(),
+                e.getMessage(),
+                e);
         }
     }
 
@@ -47,7 +51,10 @@ public class UserDaoJDBCImpl implements UserDao {
             statement.execute(DROP_USERS_TABLE);
             logger.info("users table deleted");
         } catch (SQLException e) {
-            logger.error("drop users table error: SQLState={}, message={}", e.getSQLState(), e.getMessage(), e);
+            logger.error(
+                "drop users table error: SQLState={}, message={}",
+                e.getSQLState(), e.getMessage(),
+                e);
         }
     }
 
@@ -61,7 +68,11 @@ public class UserDaoJDBCImpl implements UserDao {
             stmt.setByte(3, age);
             stmt.executeUpdate();
         } catch (SQLException e) {
-            logger.error("save user into users table error: SQLState={}, message={}", e.getSQLState(), e.getMessage(), e);
+            logger.error(
+                "save user into users table error: SQLState={}, message={}",
+                e.getSQLState(),
+                e.getMessage(),
+                e);
         }
     }
 
@@ -78,7 +89,11 @@ public class UserDaoJDBCImpl implements UserDao {
             stmt.setLong(1, id);
             stmt.executeUpdate();
         } catch (SQLException e) {
-            logger.error("remove user with id={} error : SQLState={}, message={}", id, e.getSQLState(), e.getMessage(), e);
+            logger.error(
+                "remove user with id={} error : SQLState={}, message={}",
+                id, e.getSQLState(),
+                e.getMessage(),
+                e);
         }
     }
 
@@ -101,7 +116,11 @@ public class UserDaoJDBCImpl implements UserDao {
             return result;
             
         } catch (SQLException e) {
-            logger.error("get all users from users table error: SQLState={}, message={}", e.getSQLState(), e.getMessage(), e);
+            logger.error(
+                "get all users from users table error: SQLState={}, message={}",
+                e.getSQLState(),
+                e.getMessage(),
+                e);
         }
         
         return Collections.EMPTY_LIST;
@@ -115,7 +134,11 @@ public class UserDaoJDBCImpl implements UserDao {
             stmt.executeUpdate(TRUNCATE_USERS_TABLE);
             logger.info("users table cleared");
         } catch (SQLException e) {
-            logger.error("clean users table error: SQLState={}, message={}", e.getSQLState(), e.getMessage(), e);
+            logger.error(
+                "clean users table error: SQLState={}, message={}",
+                e.getSQLState(),
+                e.getMessage(),
+                e);
         }
     }
 }
