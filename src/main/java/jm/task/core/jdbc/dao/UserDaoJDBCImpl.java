@@ -67,6 +67,7 @@ public class UserDaoJDBCImpl implements UserDao {
             stmt.setString(2, lastName);
             stmt.setByte(3, age);
             stmt.executeUpdate();
+            logger.info("User with name - {} added to database", name);
         } catch (SQLException e) {
             logger.error(
                 "save user into users table error: SQLState={}, message={}",
