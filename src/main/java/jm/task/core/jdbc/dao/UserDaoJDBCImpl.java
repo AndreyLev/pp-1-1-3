@@ -30,8 +30,8 @@ public class UserDaoJDBCImpl implements UserDao {
     
     public void createUsersTable() {
         try (
-            Connection connection = Util.GetConnection();
-            Statement statement = connection.createStatement();
+            Connection conn = Util.GetConnection();
+            Statement statement = conn.createStatement();
         ) {
             statement.execute(CREATE_USERS_TABLE);
         } catch (SQLException e) {
@@ -45,8 +45,8 @@ public class UserDaoJDBCImpl implements UserDao {
 
     public void dropUsersTable() {
         try (
-            Connection connection = Util.GetConnection();
-            Statement statement = connection.createStatement();
+            Connection conn = Util.GetConnection();
+            Statement statement = conn.createStatement();
         ) {
             statement.execute(DROP_USERS_TABLE);
             logger.info("users table deleted");
@@ -60,8 +60,8 @@ public class UserDaoJDBCImpl implements UserDao {
 
     public void saveUser(String name, String lastName, byte age) {
         try (
-            Connection connection = Util.GetConnection();
-            PreparedStatement stmt = connection.prepareStatement(INSERT_INTO_USERS)
+            Connection conn = Util.GetConnection();
+            PreparedStatement stmt = conn.prepareStatement(INSERT_INTO_USERS)
         ) {
             stmt.setString(1, name);
             stmt.setString(2, lastName);
