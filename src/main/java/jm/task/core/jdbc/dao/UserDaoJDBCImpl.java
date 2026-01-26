@@ -1,5 +1,6 @@
 package jm.task.core.jdbc.dao;
 
+import jm.task.core.jdbc.dao.constants.UserDaoQuery;
 import jm.task.core.jdbc.model.User;
 import jm.task.core.jdbc.util.Util;
 import org.slf4j.Logger;
@@ -12,31 +13,17 @@ import java.util.List;
 
 public class UserDaoJDBCImpl implements UserDao {
     
-    private static final Logger logger = LoggerFactory.getLogger(UserDaoJDBCImpl.class);
-
-    private static final String CREATE_USERS_TABLE = """
-                CREATE TABLE users (
-                    id BIGINT PRIMARY KEY AUTO_INCREMENT,
-                    name VARCHAR(50) CHECK (LENGTH(name) >= 2) NOT NULL,
-                    lastname VARCHAR(50) CHECK (LENGTH(lastname) >= 2) NOT NULL,
-                    age TINYINT CHECK (age > 0)
-                );
-                """;
-    private static final String DROP_USERS_TABLE = "DROP TABLE users";
-    private static final String INSERT_INTO_USERS = "INSERT INTO users (name, lastname, age) VALUES (?, ?, ?)";
-    private static final String DELETE_FROM_USERS_BY_ID = "DELETE FROM users WHERE id = ?";
-    private static final String SELECT_FROM_USERS = "SELECT * FROM users";
-    private static final String TRUNCATE_USERS_TABLE = "TRUNCATE TABLE users";
+    private static final Logger LOGGER = LoggerFactory.getLogger(UserDaoJDBCImpl.class);
     
     public void createUsersTable() {
         try (
-            Connection conn = Util.GetUserdbConnection();
+            Connection conn = Util.getUserdbConnection();
             Statement statement = conn.createStatement();
         ) {
-            statement.execute(CREATE_USERS_TABLE);
-            logger.info("users table created");
+            statement.execute(UserDaoQuery.CREATE_USERS_TABLE);
+            LOGGER.info("users table created");
         } catch (SQLException e) {
-            logger.error(
+            LOGGER.error(
                 "create users table error: SQLState={}, message={}",
                 e.getSQLState(),
                 e.getMessage(),
@@ -46,13 +33,13 @@ public class UserDaoJDBCImpl implements UserDao {
 
     public void dropUsersTable() {
         try (
-            Connection conn = Util.GetUserdbConnection();
+            Connection conn = Util.getUserdbConnection();
             Statement statement = conn.createStatement();
         ) {
-            statement.execute(DROP_USERS_TABLE);
-            logger.info("users table deleted");
+            statement.execute(UserDaoQuery.DROP_USERS_TABLE);
+            LOGGER.info("users table deleted");
         } catch (SQLException e) {
-            logger.error(
+            LOGGER.error(
                 "drop users table error: SQLState={}, message={}",
                 e.getSQLState(), e.getMessage(),
                 e);
@@ -61,16 +48,16 @@ public class UserDaoJDBCImpl implements UserDao {
 
     public void saveUser(String name, String lastName, byte age) {
         try (
-            Connection conn = Util.GetUserdbConnection();
-            PreparedStatement stmt = conn.prepareStatement(INSERT_INTO_USERS)
+            Connection conn = Util.getUserdbConnection();
+            PreparedStatement stmt = conn.prepareStatement(UserDaoQuery.INSERT_INTO_USERS)
         ) {
             stmt.setString(1, name);
             stmt.setString(2, lastName);
             stmt.setByte(3, age);
             stmt.executeUpdate();
-            logger.info("User with name - {} added to database", name);
+            LOGGER.info("User with name - {} added to database", name);
         } catch (SQLException e) {
-            logger.error(
+            LOGGER.error(
                 "save user into users table error: SQLState={}, message={}",
                 e.getSQLState(),
                 e.getMessage(),
@@ -79,19 +66,14 @@ public class UserDaoJDBCImpl implements UserDao {
     }
 
     public void removeUserById(long id) {
-        if (id < 1) {
-            logger.error("id must be greater than or equal to 1");
-            return;
-        }
-        
         try (
-            Connection conn = Util.GetUserdbConnection();
-            PreparedStatement stmt = conn.prepareStatement(DELETE_FROM_USERS_BY_ID)
+            Connection conn = Util.getUserdbConnection();
+            PreparedStatement stmt = conn.prepareStatement(UserDaoQuery.DELETE_FROM_USERS_BY_ID)
         ) {
             stmt.setLong(1, id);
             stmt.executeUpdate();
         } catch (SQLException e) {
-            logger.error(
+            LOGGER.error(
                 "remove user with id={} error : SQLState={}, message={}",
                 id, e.getSQLState(),
                 e.getMessage(),
@@ -101,9 +83,9 @@ public class UserDaoJDBCImpl implements UserDao {
 
     public List<User> getAllUsers() {
         try (
-            Connection conn = Util.GetUserdbConnection();
+            Connection conn = Util.getUserdbConnection();
             Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(SELECT_FROM_USERS);
+            ResultSet rs = stmt.executeQuery(UserDaoQuery.SELECT_FROM_USERS);
         ) {
             List<User> result = new ArrayList<>();
             while (rs.next()) {
@@ -118,7 +100,7 @@ public class UserDaoJDBCImpl implements UserDao {
             return result;
             
         } catch (SQLException e) {
-            logger.error(
+            LOGGER.error(
                 "get all users from users table error: SQLState={}, message={}",
                 e.getSQLState(),
                 e.getMessage(),
@@ -130,13 +112,13 @@ public class UserDaoJDBCImpl implements UserDao {
 
     public void cleanUsersTable() {
         try (
-            Connection conn = Util.GetUserdbConnection();
+            Connection conn = Util.getUserdbConnection();
             Statement stmt = conn.createStatement();
         ) {
-            stmt.executeUpdate(TRUNCATE_USERS_TABLE);
-            logger.info("users table cleared");
+            stmt.executeUpdate(UserDaoQuery.TRUNCATE_USERS_TABLE);
+            LOGGER.info("users table cleared");
         } catch (SQLException e) {
-            logger.error(
+            LOGGER.error(
                 "clean users table error: SQLState={}, message={}",
                 e.getSQLState(),
                 e.getMessage(),
